@@ -124,7 +124,6 @@ export default function Home() {
   }
 
   const esSuperAdminOrAdmin = rol === 'super_admin' || rol === 'admin'
-  const puedeVerCaja = rol === 'super_admin' || rol === 'admin' || rol === 'empleado'
 
   // Variables de estilo dinámicas según modo claro/oscuro
   const bgMain = esOscuro ? 'bg-slate-950 text-slate-100' : 'bg-slate-100 text-slate-900'
@@ -208,81 +207,71 @@ export default function Home() {
                 </Link>
 
                 {esSuperAdminOrAdmin && (
-                  <Link href="/inventario" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
-                    <div className="flex items-center gap-2.5">
-                      <PackageSearch size={16} className="text-slate-400" />
-                      <span>Inventario</span>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </Link>
-                )}
+                  <>
+                    <Link href="/inventario" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
+                      <div className="flex items-center gap-2.5">
+                        <PackageSearch size={16} className="text-slate-400" />
+                        <span>Inventario</span>
+                      </div>
+                      <ArrowRight size={14} className="text-slate-400" />
+                    </Link>
 
-                {puedeVerCaja && (
-                  <Link href="/cuentas-corrientes" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
-                    <div className="flex items-center gap-2.5">
-                      <BookUser size={16} className="text-slate-400" />
-                      <span>Cuentas Corrientes</span>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </Link>
-                )}
+                    <Link href="/cuentas-corrientes" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
+                      <div className="flex items-center gap-2.5">
+                        <BookUser size={16} className="text-slate-400" />
+                        <span>Cuentas Corrientes</span>
+                      </div>
+                      <ArrowRight size={14} className="text-slate-400" />
+                    </Link>
 
-                {esSuperAdminOrAdmin && (
-                  <Link href="/promociones" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
-                    <div className="flex items-center gap-2.5">
-                      <Sparkles size={16} className="text-slate-400" />
-                      <span>Promos</span>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </Link>
-                )}
+                    <Link href="/promociones" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
+                      <div className="flex items-center gap-2.5">
+                        <Sparkles size={16} className="text-slate-400" />
+                        <span>Promos</span>
+                      </div>
+                      <ArrowRight size={14} className="text-slate-400" />
+                    </Link>
 
-                {puedeVerCaja && (
-                  <Link href="/caja" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
-                    <div className="flex items-center gap-2.5">
-                      <DollarSign size={16} className="text-slate-400" />
-                      <span>Caja del Día</span>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </Link>
-                )}
+                    <Link href="/caja" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
+                      <div className="flex items-center gap-2.5">
+                        <DollarSign size={16} className="text-slate-400" />
+                        <span>Caja del Día</span>
+                      </div>
+                      <ArrowRight size={14} className="text-slate-400" />
+                    </Link>
 
-                {esSuperAdminOrAdmin && (
-                  <Link href="/usuarios" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
-                    <div className="flex items-center gap-2.5">
-                      <Users size={16} className="text-slate-400" />
-                      <span>Personal</span>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </Link>
-                )}
+                    <Link href="/usuarios" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
+                      <div className="flex items-center gap-2.5">
+                        <Users size={16} className="text-slate-400" />
+                        <span>Personal</span>
+                      </div>
+                      <ArrowRight size={14} className="text-slate-400" />
+                    </Link>
 
-                {esSuperAdminOrAdmin && (
-                  <Link href="/metricas" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
-                    <div className="flex items-center gap-2.5">
-                      <TrendingUp size={16} className="text-slate-400" />
-                      <span>Métricas</span>
-                    </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </Link>
-                )}
+                    <Link href="/metricas" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
+                      <div className="flex items-center gap-2.5">
+                        <TrendingUp size={16} className="text-slate-400" />
+                        <span>Métricas</span>
+                      </div>
+                      <ArrowRight size={14} className="text-slate-400" />
+                    </Link>
 
-                <div onClick={() => setMostrarModalSupermercados(true)} className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
-                  <div className="flex items-center gap-2.5">
-                    <ShoppingCart size={16} className="text-slate-400" />
-                    <span>Supermercados CBA</span>
-                  </div>
-                  <ArrowRight size={14} className="text-slate-400" />
-                </div>
-
-                {esSuperAdminOrAdmin && (
-                  <Link href="/proveedores" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
-                    <div className="flex items-center gap-2.5">
-                      <Truck size={16} className="text-slate-400" />
-                      <span>Proveedores</span>
+                    <div onClick={() => setMostrarModalSupermercados(true)} className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
+                      <div className="flex items-center gap-2.5">
+                        <ShoppingCart size={16} className="text-slate-400" />
+                        <span>Supermercados CBA</span>
+                      </div>
+                      <ArrowRight size={14} className="text-slate-400" />
                     </div>
-                    <ArrowRight size={14} className="text-slate-400" />
-                  </Link>
+
+                    <Link href="/proveedores" className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${esOscuro ? 'hover:bg-slate-800 text-slate-200' : 'hover:bg-slate-100 text-slate-800'}`}>
+                      <div className="flex items-center gap-2.5">
+                        <Truck size={16} className="text-slate-400" />
+                        <span>Proveedores</span>
+                      </div>
+                      <ArrowRight size={14} className="text-slate-400" />
+                    </Link>
+                  </>
                 )}
               </nav>
             </aside>
@@ -319,81 +308,71 @@ export default function Home() {
               </Link>
 
               {esSuperAdminOrAdmin && (
-                <Link href="/inventario" className="group bg-amber-400 hover:brightness-105 p-5 rounded-2xl border-2 border-amber-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
-                  <div className="flex justify-between items-start">
-                    <div className="p-2.5 bg-white/70 rounded-xl"><PackageSearch size={20} className="text-slate-900" /></div>
-                    <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div><h3 className="font-black text-base text-slate-900">Inventario</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Control de stock y mercadería</p></div>
-                </Link>
-              )}
+                <>
+                  <Link href="/inventario" className="group bg-amber-400 hover:brightness-105 p-5 rounded-2xl border-2 border-amber-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
+                    <div className="flex justify-between items-start">
+                      <div className="p-2.5 bg-white/70 rounded-xl"><PackageSearch size={20} className="text-slate-900" /></div>
+                      <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                    <div><h3 className="font-black text-base text-slate-900">Inventario</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Control de stock y mercadería</p></div>
+                  </Link>
 
-              {puedeVerCaja && (
-                <Link href="/cuentas-corrientes" className="group bg-indigo-400 hover:brightness-105 p-5 rounded-2xl border-2 border-indigo-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
-                  <div className="flex justify-between items-start">
-                    <div className="p-2.5 bg-white/70 rounded-xl"><BookUser size={20} className="text-slate-900" /></div>
-                    <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div><h3 className="font-black text-base text-slate-900">Cuentas Corrientes</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Fiados, deudores y pagos</p></div>
-                </Link>
-              )}
+                  <Link href="/cuentas-corrientes" className="group bg-indigo-400 hover:brightness-105 p-5 rounded-2xl border-2 border-indigo-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
+                    <div className="flex justify-between items-start">
+                      <div className="p-2.5 bg-white/70 rounded-xl"><BookUser size={20} className="text-slate-900" /></div>
+                      <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                    <div><h3 className="font-black text-base text-slate-900">Cuentas Corrientes</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Fiados, deudores y pagos</p></div>
+                  </Link>
 
-              {esSuperAdminOrAdmin && (
-                <Link href="/promociones" className="group bg-purple-400 hover:brightness-105 p-5 rounded-2xl border-2 border-purple-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
-                  <div className="flex justify-between items-start">
-                    <div className="p-2.5 bg-white/70 rounded-xl"><Sparkles size={20} className="text-slate-900" /></div>
-                    <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div><h3 className="font-black text-base text-slate-900">Promos</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Combos y ofertas especiales</p></div>
-                </Link>
-              )}
+                  <Link href="/promociones" className="group bg-purple-400 hover:brightness-105 p-5 rounded-2xl border-2 border-purple-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
+                    <div className="flex justify-between items-start">
+                      <div className="p-2.5 bg-white/70 rounded-xl"><Sparkles size={20} className="text-slate-900" /></div>
+                      <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                    <div><h3 className="font-black text-base text-slate-900">Promos</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Combos y ofertas especiales</p></div>
+                  </Link>
 
-              {puedeVerCaja && (
-                <Link href="/caja" className="group bg-teal-400 hover:brightness-105 p-5 rounded-2xl border-2 border-teal-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
-                  <div className="flex justify-between items-start">
-                    <div className="p-2.5 bg-white/70 rounded-xl"><DollarSign size={20} className="text-slate-900" /></div>
-                    <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div><h3 className="font-black text-base text-slate-900">Caja del Día</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Totales y arqueos de caja</p></div>
-                </Link>
-              )}
+                  <Link href="/caja" className="group bg-teal-400 hover:brightness-105 p-5 rounded-2xl border-2 border-teal-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
+                    <div className="flex justify-between items-start">
+                      <div className="p-2.5 bg-white/70 rounded-xl"><DollarSign size={20} className="text-slate-900" /></div>
+                      <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                    <div><h3 className="font-black text-base text-slate-900">Caja del Día</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Totales y arqueos de caja</p></div>
+                  </Link>
 
-              {esSuperAdminOrAdmin && (
-                <Link href="/usuarios" className="group bg-sky-400 hover:brightness-105 p-5 rounded-2xl border-2 border-sky-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
-                  <div className="flex justify-between items-start">
-                    <div className="p-2.5 bg-white/70 rounded-xl"><Users size={20} className="text-slate-900" /></div>
-                    <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div><h3 className="font-black text-base text-slate-900">Personal</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Usuarios y control de turnos</p></div>
-                </Link>
-              )}
+                  <Link href="/usuarios" className="group bg-sky-400 hover:brightness-105 p-5 rounded-2xl border-2 border-sky-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
+                    <div className="flex justify-between items-start">
+                      <div className="p-2.5 bg-white/70 rounded-xl"><Users size={20} className="text-slate-900" /></div>
+                      <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                    <div><h3 className="font-black text-base text-slate-900">Personal</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Usuarios y control de turnos</p></div>
+                  </Link>
 
-              {esSuperAdminOrAdmin && (
-                <Link href="/metricas" className="group bg-orange-400 hover:brightness-105 p-5 rounded-2xl border-2 border-orange-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
-                  <div className="flex justify-between items-start">
-                    <div className="p-2.5 bg-white/70 rounded-xl"><TrendingUp size={20} className="text-slate-900" /></div>
-                    <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                  <div><h3 className="font-black text-base text-slate-900">Métricas</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Más vendidos y rotación</p></div>
-                </Link>
-              )}
+                  <Link href="/metricas" className="group bg-orange-400 hover:brightness-105 p-5 rounded-2xl border-2 border-orange-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
+                    <div className="flex justify-between items-start">
+                      <div className="p-2.5 bg-white/70 rounded-xl"><TrendingUp size={20} className="text-slate-900" /></div>
+                      <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                    <div><h3 className="font-black text-base text-slate-900">Métricas</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Más vendidos y rotación</p></div>
+                  </Link>
 
-              <div onClick={() => setMostrarModalSupermercados(true)} className="group bg-pink-400 hover:brightness-105 p-5 rounded-2xl border-2 border-pink-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900 cursor-pointer">
-                <div className="flex justify-between items-start">
-                  <div className="p-2.5 bg-white/70 rounded-xl"><ShoppingCart size={20} className="text-slate-900" /></div>
-                  <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
-                </div>
-                <div><h3 className="font-black text-base text-slate-900">Supermercados CBA</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Precios de referencia locales</p></div>
-              </div>
-
-              {esSuperAdminOrAdmin && (
-                <Link href="/proveedores" className="group bg-cyan-400 hover:brightness-105 p-5 rounded-2xl border-2 border-cyan-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
-                  <div className="flex justify-between items-start">
-                    <div className="p-2.5 bg-white/70 rounded-xl"><Truck size={20} className="text-slate-900" /></div>
-                    <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                  <div onClick={() => setMostrarModalSupermercados(true)} className="group bg-pink-400 hover:brightness-105 p-5 rounded-2xl border-2 border-pink-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900 cursor-pointer">
+                    <div className="flex justify-between items-start">
+                      <div className="p-2.5 bg-white/70 rounded-xl"><ShoppingCart size={20} className="text-slate-900" /></div>
+                      <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                    <div><h3 className="font-black text-base text-slate-900">Supermercados CBA</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Precios de referencia locales</p></div>
                   </div>
-                  <div><h3 className="font-black text-base text-slate-900">Proveedores</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Facturas y costos de compra</p></div>
-                </Link>
+
+                  <Link href="/proveedores" className="group bg-cyan-400 hover:brightness-105 p-5 rounded-2xl border-2 border-cyan-600 transition-all shadow-md flex flex-col justify-between h-40 text-slate-900">
+                    <div className="flex justify-between items-start">
+                      <div className="p-2.5 bg-white/70 rounded-xl"><Truck size={20} className="text-slate-900" /></div>
+                      <ArrowRight size={16} className="text-slate-900 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                    <div><h3 className="font-black text-base text-slate-900">Proveedores</h3><p className="text-xs font-semibold text-slate-900 opacity-80 mt-0.5">Facturas y costos de compra</p></div>
+                  </Link>
+                </>
               )}
 
             </div>
